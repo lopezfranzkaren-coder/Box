@@ -97,8 +97,10 @@ body{font-family:'Nunito',sans-serif;background:var(--c);color:var(--k);overflow
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{background:var(--v);border:2px solid var(--k);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:4px 4px 0 var(--k);transition:.12s}
 .card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--k)}
-.card-img{height:220px;display:flex;align-items:center;justify-content:center;padding:12px}
-.card-img img{max-width:100%;max-height:196px;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.2));transition:.3s}
+.card-img{height:340px;display:flex;align-items:center;justify-content:center;padding:8px}
+.card-img.sm{height:240px !important}
+.card-img img{max-width:100%;max-height:318px;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.2));transition:.3s}
+.card-img.sm img{max-height:218px !important}
 .card:hover .card-img img{transform:scale(1.05)}
 .card-body{padding:16px 18px 20px;border-top:1px solid rgba(255,255,255,.1)}
 .card-name{font-family:'Montserrat Alternates',sans-serif;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.3px;color:var(--y);margin-bottom:6px}
@@ -213,6 +215,99 @@ footer{background:var(--k);border-top:4px solid var(--y);padding:20px 48px;displ
   .more-grid{grid-template-columns:1fr}
   .more-card-body{padding:20px 18px}
 }
+
+/* ENVÍOS */
+.envios{margin-bottom:22px}
+.envios-title{font-family:'Montserrat Alternates',sans-serif;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;color:var(--k);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.envios-tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.etab{font-family:'Montserrat Alternates',sans-serif;font-size:11px;font-weight:800;padding:6px 12px;border-radius:4px;cursor:pointer;border:2px solid var(--k);background:rgba(17,16,16,.06);color:var(--k);transition:.12s;text-transform:uppercase;letter-spacing:.5px}
+.etab.active{background:var(--k);color:var(--y)}
+.etab:hover:not(.active){background:rgba(17,16,16,.12)}
+.envios-panel{display:none;animation:fadeIn .2s ease}
+.envios-panel.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.envios-rows{display:flex;flex-direction:column;gap:6px}
+.erow{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:6px;background:rgba(17,16,16,.05);border:1px solid rgba(17,16,16,.08)}
+.erow-l{font-size:12px;font-weight:700;color:var(--k)}
+.erow-l small{display:block;font-size:10px;color:rgba(17,16,16,.45);font-weight:600;margin-top:1px}
+.erow-r{font-family:'Montserrat Alternates',sans-serif;font-size:13px;font-weight:900;color:var(--o)}
+.erow-r small{font-size:10px;color:rgba(17,16,16,.4);font-weight:600}
+.erow.highlight{background:rgba(247,186,0,.15);border-color:rgba(247,186,0,.4)}
+.envios-note{font-size:11px;color:rgba(17,16,16,.45);margin-top:8px;line-height:1.5}
+.envios-note strong{color:var(--k)}
+
+/* MEDIOS DE PAGO */
+.pagos{margin-bottom:20px}
+.pagos-title{font-family:'Montserrat Alternates',sans-serif;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;color:var(--k);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.pagos-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.pago-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:8px;background:rgba(17,16,16,.05);border:1.5px solid rgba(17,16,16,.09)}
+.pago-icon{font-size:20px;line-height:1;padding-top:1px}
+.pago-info strong{display:block;font-family:'Montserrat Alternates',sans-serif;font-size:12px;font-weight:900;color:var(--k);margin-bottom:2px}
+.pago-info span{font-size:11px;color:rgba(17,16,16,.5);line-height:1.4}
+.pago-item.highlight{background:rgba(247,186,0,.12);border-color:rgba(247,186,0,.5)}
+
+/* RETIRO LOCAL */
+.retiro{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:8px;background:var(--vd);border:2px solid var(--v);margin-bottom:10px}
+.retiro-icon{font-size:28px}
+.retiro-info strong{display:block;font-family:'Montserrat Alternates',sans-serif;font-size:13px;font-weight:900;color:var(--y);margin-bottom:2px}
+.retiro-info span{font-size:11px;color:rgba(240,232,212,.6);line-height:1.4}
+
+/* GARANTÍA */
+.garantia{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;background:rgba(34,197,94,.08);border:1.5px solid rgba(34,197,94,.25);margin-bottom:20px}
+.garantia-icon{font-size:22px}
+.garantia span{font-size:12px;color:rgba(17,16,16,.65);line-height:1.5}
+.garantia span strong{color:#166534}
+
+/* STOCK */
+.stock-bar{margin-bottom:20px}
+.stock-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.stock-label span{font-family:'Montserrat Alternates',sans-serif;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--k)}
+.stock-label strong{font-family:'Montserrat Alternates',sans-serif;font-size:11px;font-weight:900;color:var(--o)}
+.stock-track{height:6px;background:rgba(17,16,16,.1);border-radius:99px;overflow:hidden}
+.stock-fill{height:100%;width:28%;background:linear-gradient(90deg,var(--o),var(--y));border-radius:99px}
+
+/* SECCIÓN INFO 2 COLUMNAS */
+.info-strip{background:var(--c);border-top:4px solid var(--k);border-bottom:4px solid var(--k)}
+.info-strip-inner{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr}
+.info-col{padding:40px 48px}
+.info-col:first-child{border-right:4px solid var(--k)}
+.info-col-title{font-family:'Montserrat Alternates',sans-serif;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;color:var(--k);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+
+/* ajustar pagos dentro de la nueva sección */
+.info-col .pagos{margin-bottom:0}
+.info-col .pagos-title{display:none}
+.info-col .retiro{margin-bottom:12px}
+.info-col .garantia{margin-bottom:0}
+.info-col .stock-bar{margin-bottom:16px}
+
+/* envios dentro de la nueva sección */
+.info-col .envios{margin-bottom:0}
+.info-col .envios-title{display:none}
+
+@media(max-width:960px){
+  .info-strip-inner{grid-template-columns:1fr}
+  .info-col:first-child{border-right:none;border-bottom:4px solid var(--k)}
+  .info-col{padding:28px 20px}
+}
+
+/* MÁS MODELOS */
+.mas-sec{background:var(--k);padding:52px 48px}
+.mas-inner{max-width:1160px;margin:0 auto}
+.mas-sec .s-label{color:var(--y)}
+.mas-sec .s-title{color:var(--c);margin-bottom:32px}
+.mas-sec .s-title em{color:var(--o)}
+.mas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.mas-card{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.1);border-radius:10px;padding:20px 18px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:.12s;box-shadow:4px 4px 0 rgba(0,0,0,.3)}
+.mas-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(0,0,0,.3);border-color:var(--y)}
+.mas-card-emoji{font-size:28px}
+.mas-card-name{font-family:'Montserrat Alternates',sans-serif;font-size:15px;font-weight:900;color:var(--y);letter-spacing:-.3px}
+.mas-card-desc{font-size:12px;color:rgba(240,232,212,.5);line-height:1.5}
+.mas-card-link{font-family:'Montserrat Alternates',sans-serif;font-size:11px;font-weight:800;color:var(--o);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+.mas-ver-todos{display:flex;align-items:center;justify-content:center}
+.btn-vertodos{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--y);font-family:'Montserrat Alternates',sans-serif;font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;padding:14px 32px;border-radius:6px;text-decoration:none;border:2px solid var(--y);transition:.12s}
+.btn-vertodos:hover{background:var(--y);color:var(--k)}
+@media(max-width:760px){.mas-grid{grid-template-columns:1fr 1fr}.mas-sec{padding:40px 20px}}
+@media(max-width:480px){.mas-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -244,7 +339,6 @@ window.__I__={
 <section class="hero">
   <div class="hero-l">
     <div class="hero-tag">★ Edición Limitada · Stock Acotado ★</div>
-    <p class="hero-eyebrow">La Guarida · Regalería Geek</p>
     <h1 class="hero-title">Box Premium</h1>
     <div class="hero-sub">Dragon Ball</div>
     <p class="hero-desc">Una box para el fan de verdad.<br>No para el que vio dos capítulos y se llama fanático.</p>
@@ -256,11 +350,11 @@ window.__I__={
       <div class="p-opt">Con transferencia: <strong>$55.000</strong> <span>(5% OFF)</span></div>
       <div class="p-opt" style="color:rgba(240,232,212,.4)">💳 3 cuotas sin interés de $19.500</div>
     </div>
+
     <a class="btn-hero" href="https://www.laguaridatienda.com.ar/productos/box-premium-edicion-limitada-dragon-ball-produccion-3-dias-habiles-68gqb/">¡Quiero mi Box Dragon Ball! →</a>
     <div class="trust">
       <span class="ti">🔒 Compra segura</span>
-      <span class="ti">🚚 Envío gratis</span>
-      <span class="ti">📦 3 días hábiles</span>
+      <span class="ti">📦 Producción 3 días hábiles</span>
       <span class="ti">🇦🇷 Hecho en Argentina</span>
     </div>
   </div>
@@ -280,6 +374,136 @@ window.__I__={
     </div>
   </div>
 </section>
+
+<!-- SECCIÓN INFO: ENVÍOS + MEDIOS DE PAGO -->
+<div class="info-strip">
+  <div class="info-strip-inner">
+
+    <!-- COL IZQUIERDA: ENVÍOS -->
+    <div class="info-col">
+      <div class="info-col-title">🚚 ¿Cuánto sale el envío?</div>
+
+      <div class="envios">
+      <div class="envios-tabs">
+        <button class="etab active" onclick="showZona('moto')">🏍️ CABA / GBA</button>
+        <button class="etab" onclick="showZona('gba_ext')">📦 GBA Extendido</button>
+        <button class="etab" onclick="showZona('interior')">🗺️ Interior</button>
+        <button class="etab" onclick="showZona('extremos')">🏔️ Patagonia / NOA</button>
+      </div>
+
+      <div class="envios-panel show" id="zona-moto">
+        <div class="envios-rows">
+          <div class="erow highlight">
+            <div class="erow-l">🏍️ Moto CABA<small>Entrega en 24–48hs hábiles · CP 1000–1499</small></div>
+            <div class="erow-r">$3.800</div>
+          </div>
+          <div class="erow">
+            <div class="erow-l">🏍️ Moto GBA Zona 1<small>San Isidro, Tigre, Morón · CP 1600–1760</small></div>
+            <div class="erow-r">$4.500</div>
+          </div>
+          <div class="erow">
+            <div class="erow-l">🏍️ Moto GBA Zona 2<small>La Plata, Quilmes, Lomas · CP 1800–1990</small></div>
+            <div class="erow-r">$5.000</div>
+          </div>
+          <div class="erow">
+            <div class="erow-l">🏍️ Moto GBA Zona 3<small>Luján, Cañuelas, Brandsen · CP 6700–7000</small></div>
+            <div class="erow-r">$8.000</div>
+          </div>
+        </div>
+        <p class="envios-note">⚡ El envío sale <strong>después de los 3 días hábiles de producción</strong>. Si pedís el lunes, la moto sale el jueves.<br>📍 El precio exacto lo ves al ingresar tu CP en el checkout.</p>
+      </div>
+
+      <div class="envios-panel" id="zona-gba_ext">
+        <div class="envios-rows">
+          <div class="erow highlight">
+            <div class="erow-l">📦 Correo a domicilio<small>GBA extendido · CP 1760–1999</small></div>
+            <div class="erow-r">$7.700</div>
+          </div>
+          <div class="erow">
+            <div class="erow-l">📦 Correo a sucursal<small>GBA extendido · retiro en sucursal</small></div>
+            <div class="erow-r">$4.700 <small>🟢 más económico</small></div>
+          </div>
+        </div>
+        <p class="envios-note">💡 Retirando en sucursal ahorrás $3.000. <strong>Correo Argentino tiene más de 800 sucursales en GBA.</strong><br>📍 El precio exacto lo ves al ingresar tu CP en el checkout.</p>
+      </div>
+
+      <div class="envios-panel" id="zona-interior">
+        <div class="envios-rows">
+          <div class="erow">
+            <div class="erow-l">📦 Correo a domicilio<small>Rosario, Córdoba, Mendoza · CP 2000, 5000, 5500</small></div>
+            <div class="erow-r">Desde $9.100</div>
+          </div>
+          <div class="erow highlight">
+            <div class="erow-l">📦 Correo a sucursal<small>Interior del país · retiro en sucursal</small></div>
+            <div class="erow-r">Desde $5.700 <small>🟢 más económico</small></div>
+          </div>
+        </div>
+        <p class="envios-note">📍 Ejemplo: <strong>Rosario (CP 2000)</strong> domicilio ~$9.100 · sucursal ~$5.700 · 3–5 días hábiles desde despacho.<br>💳 El precio exacto lo ves al ingresar tu CP en el checkout.</p>
+      </div>
+
+      <div class="envios-panel" id="zona-extremos">
+        <div class="envios-rows">
+          <div class="erow">
+            <div class="erow-l">📦 Correo a domicilio<small>Tierra del Fuego, Río Gallegos · CP 9400–9420</small></div>
+            <div class="erow-r">Desde $10.000</div>
+          </div>
+          <div class="erow highlight">
+            <div class="erow-l">📦 Correo a sucursal<small>Patagonia / NOA / NEA</small></div>
+            <div class="erow-r">Desde $6.500 <small>🟢 más económico</small></div>
+          </div>
+        </div>
+        <p class="envios-note">🏔️ Ejemplo: <strong>Tierra del Fuego (CP 9410)</strong> domicilio ~$10.000 · sucursal ~$6.500 · 6–10 días hábiles.<br>💳 El precio exacto lo ves al ingresar tu CP en el checkout.</p>
+      </div>
+      </div>
+    </div>
+
+    <!-- COL DERECHA: MEDIOS DE PAGO -->
+    <div class="info-col">
+      <div class="info-col-title">💳 Medios de pago</div>
+
+      <div class="stock-bar">
+        <div class="stock-label">
+          <span>📦 Stock disponible</span>
+          <strong>⚠️ Quedan pocas unidades</strong>
+        </div>
+        <div class="stock-track"><div class="stock-fill"></div></div>
+      </div>
+
+      <div class="pagos-grid" style="margin-bottom:14px">
+        <div class="pago-item highlight">
+          <div class="pago-icon">💵</div>
+          <div class="pago-info"><strong>Efectivo</strong><span>Retiro en local o moto. Sin recargo.</span></div>
+        </div>
+        <div class="pago-item highlight">
+          <div class="pago-icon">🏦</div>
+          <div class="pago-info"><strong>Transferencia</strong><span>Retiro en local o moto. Sin recargo.</span></div>
+        </div>
+        <div class="pago-item">
+          <div class="pago-icon">💳</div>
+          <div class="pago-info"><strong>Débito</strong><span>Todas las tarjetas. Sin recargo.</span></div>
+        </div>
+        <div class="pago-item">
+          <div class="pago-icon">🔄</div>
+          <div class="pago-info"><strong>Crédito hasta 3 cuotas</strong><span>Visa, Mastercard, Naranja. 3 × $19.500.</span></div>
+        </div>
+      </div>
+
+      <div class="retiro">
+        <div class="retiro-icon">📍</div>
+        <div class="retiro-info">
+          <strong>Retiro gratis — Medrano 708, Almagro</strong>
+          <span>Lun a Vie · Coordinás por WhatsApp · Sin costo de envío</span>
+        </div>
+      </div>
+
+      <div class="garantia">
+        <div class="garantia-icon">⭐</div>
+        <span>Más de <strong>+20 compradores</strong> calificaron con 5 estrellas. Podés ver todas las opiniones más abajo.</span>
+      </div>
+    </div>
+
+  </div>
+</div>
 
 <div class="ck y"></div>
 
@@ -355,6 +579,38 @@ window.__I__={
   </div>
 </section>
 
+<!-- MÁS MODELOS -->
+<div class="ck"></div>
+<section class="mas-sec">
+  <div class="mas-inner">
+    <p class="s-label">Otras ediciones</p>
+    <h2 class="s-title">¿Dragon Ball no es <em>lo tuyo?</em></h2>
+    <div class="mas-grid">
+      <a class="mas-card" href="https://www.laguaridatienda.com.ar/productos/box-premium-edicion-limitada-one-piece-gear-5-produccion-3-dias-habiles-4thc5/">
+        <div class="mas-card-emoji">⚓</div>
+        <div class="mas-card-name">Box One Piece · Gear 5</div>
+        <div class="mas-card-desc">Luffy en modo Nika. Caja grabada, chopp y cerveza exclusiva del universo pirata.</div>
+        <div class="mas-card-link">Ver esta box →</div>
+      </a>
+      <a class="mas-card" href="https://www.laguaridatienda.com.ar/productos/box-premium-edicion-limitada-ghibli-produccion-3-dias-habiles-aotkv/">
+        <div class="mas-card-emoji">🌿</div>
+        <div class="mas-card-name">Box Studio Ghibli</div>
+        <div class="mas-card-desc">Para el fan de Totoro, Chihiro y el mundo de Miyazaki. Edición delicada y coleccionable.</div>
+        <div class="mas-card-link">Ver esta box →</div>
+      </a>
+      <a class="mas-card" href="https://www.laguaridatienda.com.ar/edicion-limitada/box-premium-edicion-limitada/">
+        <div class="mas-card-emoji">🎁</div>
+        <div class="mas-card-name">Ver todas las ediciones</div>
+        <div class="mas-card-desc">One Piece, Ghibli, Dragon Ball y más. Todas con caja grabada al láser y producción artesanal.</div>
+        <div class="mas-card-link">Ver el catálogo completo →</div>
+      </a>
+    </div>
+    <div class="mas-ver-todos">
+      <a class="btn-vertodos" href="https://www.laguaridatienda.com.ar/edicion-limitada/box-premium-edicion-limitada/">Ver todas las Box Premium →</a>
+    </div>
+  </div>
+</section>
+
 <div class="ck"></div>
 
 <section class="cta">
@@ -364,7 +620,6 @@ window.__I__={
   <a class="btn-final" href="https://www.laguaridatienda.com.ar/productos/box-premium-edicion-limitada-dragon-ball-produccion-3-dias-habiles-68gqb/">¡Quiero la Box Ahora! →</a>
   <div class="gars">
     <span class="gi">🔒 Compra segura</span>
-    <span class="gi">🚚 Envío gratis</span>
     <span class="gi">💳 3 cuotas sin interés</span>
     <span class="gi">🇦🇷 Hecho en Argentina</span>
     <span class="gi">⭐ 5.0 · +20 opiniones</span>
@@ -373,42 +628,6 @@ window.__I__={
 
 <div class="ck y"></div>
 
-
-<div class="ck"></div>
-
-<section class="more-section">
-  <div class="sec-inner">
-    <p class="s-label">La Guarida · Regalería Geek</p>
-    <h2 class="s-title" style="margin-bottom:8px">¿Querés ver <em>más modelos?</em></h2>
-    <p class="more-sub">Cada box es una edición limitada. Mientras haya stock.</p>
-    <div class="more-grid">
-      <a class="more-card" href="https://www.laguaridatienda.com.ar/productos/box-premium-one-piece/">
-        <div class="more-card-top" style="background:#e84b20"></div>
-        <div class="more-card-body">
-          <span class="more-emoji">🏴‍☠️</span>
-          <div class="more-name">Box Premium<br><strong>One Piece</strong></div>
-          <span class="more-cta">Ver modelo →</span>
-        </div>
-      </a>
-      <a class="more-card" href="https://www.laguaridatienda.com.ar/productos/box-premium-ghibli/">
-        <div class="more-card-top" style="background:#4b4c9c"></div>
-        <div class="more-card-body">
-          <span class="more-emoji">🌿</span>
-          <div class="more-name">Box Premium<br><strong>Studio Ghibli</strong></div>
-          <span class="more-cta">Ver modelo →</span>
-        </div>
-      </a>
-      <a class="more-card" href="https://www.laguaridatienda.com.ar/categorias/box-premium/">
-        <div class="more-card-top" style="background:#f7ba00"></div>
-        <div class="more-card-body">
-          <span class="more-emoji">📦</span>
-          <div class="more-name">Todos los<br><strong>modelos</strong></div>
-          <span class="more-cta">Ver catálogo →</span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
 
 <div class="ck y"></div>
 <footer>
@@ -454,6 +673,14 @@ function tick(){
   document.getElementById("cd-s").textContent=p(Math.floor((d%60000)/1000));
 }
 tick();setInterval(tick,1000);
+
+function showZona(zona){
+  document.querySelectorAll('.envios-panel').forEach(function(p){p.classList.remove('show')});
+  document.querySelectorAll('.etab').forEach(function(t){t.classList.remove('active')});
+  document.getElementById('zona-'+zona).classList.add('show');
+  event.target.classList.add('active');
+}
+
 </script>
 </body>
 </html>
